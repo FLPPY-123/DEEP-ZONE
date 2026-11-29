@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEEP ZONE | Cybersecurity Toolkit</title>
+<style>
+:root {
+  --bg:#070b12; --panel:#101925; --line:#1d3545;
+  --green:#00f5a0; --blue:#00bfff; --text:#e8f4f8;
+  --muted:#8ba3b2;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {
+  padding:22px;text-align:center;border-bottom:1px solid var(--line);
+  background:#0b121d;
+}
+.logo {font-size:30px;font-weight:900;color:var(--green);letter-spacing:4px}
+header p {color:var(--muted);margin-bottom:0}
+.layout {display:grid;grid-template-columns:230px 1fr;min-height:90vh}
+nav {padding:18px;border-right:1px solid var(--line)}
+nav button {
+  display:block;width:100%;text-align:left;margin:7px 0;
+  background:transparent;color:var(--text);border:1px solid var(--line);
+  padding:13px;border-radius:8px;cursor:pointer;
+}
+nav button:hover,nav button.active {border-color:var(--green);color:var(--green)}
+main {padding:24px;max-width:1100px;width:100%;margin:auto}
+h2 {color:var(--green)}
+.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
+.card {
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:18px;margin-bottom:15px;
+}
+.card h3 {margin-top:0;color:var(--blue)}
+input,textarea {
+  width:100%;padding:12px;margin:8px 0;background:#070e17;
+  color:white;border:1px solid var(--line);border-radius:7px;
+}
+button.action {
+  padding:11px 15px;background:var(--green);color:#00140d;
+  font-weight:bold;border:0;border-radius:7px;cursor:pointer;
+}
+button.action:hover {filter:brightness(.88)}
+.output {
+  margin-top:12px;padding:12px;background:#07111a;
+  border:1px solid var(--line);border-radius:7px;
+  overflow-wrap:anywhere;white-space:pre-wrap;color:var(--green);
+}
+.muted {color:var(--muted);font-size:13px}
+.section {display:none}
+.section.active {display:block}
+footer {text-align:center;padding:20px;color:var(--muted)}
+@media(max-width:650px) {
+ .layout {grid-template-columns:1fr}
+ nav {border-right:0;border-bottom:1px solid var(--line);
+ display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+ nav button {margin:0}
+ main {padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">DEEP ZONE</div>
+  <p>CYBERSECURITY • NETWORK INTELLIGENCE • SECURITY LAB</p>
+</header>
+
+<div class="layout">
+<nav>
+  <button class="active" onclick="show('home',this)">⌂ Dashboard</button>
+  <button onclick="show('network',this)">◎ Network Tools</button>
+  <button onclick="show('web',this)">◈ Web Security</button>
+  <button onclick="show('password',this)">⚿ Password Lab</button>
+  <button onclick="show('crypto',this)">⌘ Cryptography</button>
+  <button onclick="show('about',this)">ⓘ About</button>
+</nav>
+
+<main>
+<section id="home" class="section active">
+  <h2>COMMAND CENTER</h2>
+  <p class="muted">Welcome to DEEP ZONE. Select a security tool to begin.</p>
+  <div class="grid">
+    <div class="card"><h3>NETWORK</h3><p>IP and DNS lookup tools.</p></div>
+    <div class="card"><h3>WEB SECURITY</h3><p>URL and HTTP header checks.</p></div>
+    <div class="card"><h3>PASSWORD LAB</h3><p>Password strength and generation.</p></div>
+    <div class="card"><h3>CRYPTOGRAPHY</h3><p>SHA-256 hashing utility.</p></div>
+  </div>
+  <div class="card">
+    <h3>Security reminder</h3>
+    Only test websites, devices, and networks you own or have explicit permission to assess.
+  </div>
+</section>
+
+<section id="network" class="section">
+  <h2>NETWORK TOOLS</h2>
+  <div class="card">
+    <h3>Public IP Lookup</h3>
+    <button class="action" onclick="getIP()">Find my public IP</button>
+    <div id="ipout" class="output">Waiting...</div>
+  </div>
+  <div class="card">
+    <h3>DNS Lookup</h3>
+    <input id="dnsdomain" placeholder="example.com">
+    <button class="action" onclick="dnsLookup()">Lookup DNS</button>
+    <div id="dnsout" class="output">DNS results appear here.</div>
+  </div>
+</section>
+
+<section id="web" class="section">
+  <h2>WEB SECURITY</h2>
+  <div class="card">
+    <h3>URL Analyzer</h3>
+    <input id="urlinput" placeholder="https://example.com">
+    <button class="action" onclick="analyzeURL()">Analyze URL</button>
+    <div id="urlout" class="output">Analysis appears here.</div>
+  </div>
+  <div class="card">
+    <h3>HTTP Security Header Checker</h3>
+    <p class="muted">Checks a public website where browser CORS permissions allow access.</p>
+    <input id="headerurl" placeholder="https://your-own-domain.com">
+    <button class="action" onclick="checkHeaders()">Check Headers</button>
+    <div id="headerout" class="output">Results appear here.</div>
+  </div>
+</section>
+
+<section id="password" class="section">
+  <h2>PASSWORD LAB</h2>
+  <div class="card">
+    <h3>Password Strength Checker</h3>
+    <input id="password" type="password" placeholder="Enter a password">
+    <button class="action" onclick="checkPassword()">Check Strength</button>
+    <div id="passout" class="output">Your result appears here.</div>
+  </div>
+  <div class="card">
+    <h3>Secure Password Generator</h3>
+    <input id="passlength" type="number" min="12" max="64" value="20">
+    <button class="action" onclick="generatePassword()">Generate Password</button>
+    <div id="genout" class="output">Generated password appears here.</div>
+  </div>
+</section>
+
+<section id="crypto" class="section">
+  <h2>CRYPTOGRAPHY LAB</h2>
+  <div class="card">
+    <h3>SHA-256 Hash Generator</h3>
+    <textarea id="hashinput" rows="4" placeholder="Enter text to hash"></textarea>
+    <button class="action" onclick="makeHash()">Generate SHA-256</button>
+    <div id="hashout" class="output">Hash appears here.</div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <h2>ABOUT DEEP ZONE</h2>
+  <div class="card">
+    <h3>Cybersecurity learning platform</h3>
+    <p>DEEP ZONE provides browser-based tools for learning about network information, web security, passwords, and cryptography.</p>
+    <p class="muted">Browser-based checks have limitations. They do not replace professional security audits or server-side testing.</p>
+  </div>
+</section>
+</main>
+</div>
+<footer>DEEP ZONE © 2026 | Learn Security. Protect Systems.</footer>
+
+<script>
+function show(id,button) {
+  document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+  button.classList.add('active');
+}
+
+async function getIP() {
+  const out=document.getElementById('ipout');
+  out.textContent='Loading...';
+  try {
+    const r=await fetch('https://api.ipify.org?format=json');
+    if(!r.ok) throw Error('IP service unavailable');
+    const d=await r.json();
+    out.textContent='Public IP: '+d.ip;
+  } catch(e) {out.textContent='Error: '+e.message;}
+}
+
+async function dnsLookup() {
+  const domain=document.getElementById('dnsdomain').value.trim();
+  const out=document.getElementById('dnsout');
+  if(!/^(?=.{1,253}$)([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/.test(domain)) {
+    out.textContent='Enter a valid domain name.';return;
+  }
+  out.textContent='Looking up DNS...';
+  try {
+    const r=await fetch('https://dns.google/resolve?name='+encodeURIComponent(domain)+'&type=A');
+    const d=await r.json();
+    out.textContent=(d.Answer||[]).map(x=>x.data+' (TTL '+x.TTL+')').join('\n') || 'No A records found.';
+  } catch(e) {out.textContent='DNS lookup failed: '+e.message;}
+}
+
+function analyzeURL() {
+  const out=document.getElementById('urlout');
+  try {
+    const u=new URL(document.getElementById('urlinput').value.trim());
+    out.textContent=[
+      'Protocol: '+u.protocol,
+      'Hostname: '+u.hostname,
+      'Port: '+(u.port||'Default'),
+      'Path: '+u.pathname,
+      'HTTPS: '+(u.protocol==='https:'?'Yes':'NO - insecure connection'),
+      'Username in URL: '+(u.username?'Present':'None'),
+      'Password in URL: '+(u.password?'Present':'None'),
+      'Note: URL parsing cannot prove a website is safe.'
+    ].join('\n');
+  } catch(e) {out.textContent='Invalid URL. Include https:// or http://';}
+}
+
+async function checkHeaders() {
+  const out=document.getElementById('headerout');
+  let u;
+  try {
+    u=new URL(document.getElementById('headerurl').value.trim());
+    if(u.protocol!=='https:') throw Error('Use an HTTPS URL.');
+  } catch(e) {out.textContent=e.message||'Invalid URL';return;}
+  out.textContent='Checking...';
+  try {
+    const r=await fetch(u.href,{method:'GET',mode:'cors'});
+    const names=[
+      'content-security-policy',
+      'strict-transport-security',
+      'x-content-type-options',
+      'x-frame-options',
+      'referrer-policy',
+      'permissions-policy'
+    ];
+    out.textContent=names.map(n=>n+': '+(r.headers.get(n)||'Not visible / missing')).join('\n')
+      +'\n\nNote: Browser CORS restrictions may hide headers. Use a server-side scanner for a complete audit.';
+  } catch(e) {
+    out.textContent='Could not read headers. The target may block browser CORS requests. This does not prove the site is vulnerable.';
+  }
+}
+
+function checkPassword() {
+  const p=document.getElementById('password').value;
+  let score=0;
+  if(p.length>=12) score++;
+  if(/[a-z]/.test(p)&&/[A-Z]/.test(p)) score++;
+  if(/[0-9]/.test(p)) score++;
+  if(/[^A-Za-z0-9]/.test(p)) score++;
+  const levels=['Very weak','Weak','Moderate','Strong','Very strong'];
+  document.getElementById('passout').textContent=
+    'Strength: '+levels[score]+'\nLength: '+p.length+
+    '\nUse a unique password and a password manager.';
+}
+
+function generatePassword() {
+  const n=Math.max(12,Math.min(64,Number(document.getElementById('passlength').value)||20));
+  const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*()-_=+';
+  const bytes=new Uint8Array(n);
+  crypto.getRandomValues(bytes);
+  let result='';
+  for(let b of bytes) result+=chars[b%chars.length];
+  document.getElementById('genout').textContent=result;
+}
+
+async function makeHash() {
+  const value=document.getElementById('hashinput').value;
+  const bytes=new TextEncoder().encode(value);
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  const hash=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  document.getElementById('hashout').textContent=hash;
+}
+</script>
+</body>
+</html>
